@@ -188,3 +188,15 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 - OpenAI for natural language processing
 - Paragliding Earth for site data
 - The paragliding community for valuable input
+
+
+## Package Installation Issues
+
+### Troubleshooting
+
+- **Dependency Conflicts**: If you encounter dependency conflicts during installation, update the following in requirements.txt: `pydantic>=1.9,<2.0.0`, `fastapi>=0.85.1`, and `uvicorn>=0.18.3`. These updates are needed for compatibility with chromadb 0.3.22.
+
+#### Pandas Installation Failures
+- pandas 1.3.3 requires numpy during its build process - install numpy first using `pip install numpy`
+- pandas 1.3.3 might not be fully compatible with Python 3.10 - use `pip install pandas>=1.4.0` instead
+- Outdated pip version can cause issues - upgrade using `python -m pip install --upgrade pip`
