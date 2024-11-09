@@ -37,7 +37,7 @@ A Retrieval-Augmented Generation (RAG) system specifically designed for the para
 1. Clone the repository:
 ```bash
 git clone <repository-url>
-cd paragliding_rag
+cd RAGlide
 ```
 
 2. Create and activate virtual environment:
@@ -48,6 +48,7 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 
 3. Install dependencies:
 ```bash
+pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
