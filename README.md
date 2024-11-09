@@ -1,0 +1,190 @@
+# paRAGlide (PaRA-Gl) System
+
+A Retrieval-Augmented Generation (RAG) system specifically designed for the paragliding community. This system helps pilots find and query information about launch sites, conditions, and safety information using advanced natural language processing.
+
+## Architecture
+
+1. **VectorDB (ChromaDB)**
+   - Stores paragliding site embeddings
+   - Enables efficient similarity-based site retrieval
+   - Maintains metadata about launch sites and conditions
+
+2. **Query Processing**
+   - Location-aware search capabilities
+   - Weather condition filtering
+   - Difficulty level matching
+   - Wind direction optimization
+
+3. **Data Collection**
+   - Automated collection from paragliding databases
+   - Manual site data entry support
+   - Community contribution features
+   - Structured data validation
+
+4. **Document Processing**
+   - Site information summarization
+   - Context-aware response generation
+   - Safety information prioritization
+
+## Prerequisites
+
+- Python >= 3.9
+- Redis
+- Docker & Docker Compose (optional)
+
+## Installation
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd paragliding_rag
+```
+
+2. Create and activate virtual environment:
+```bash
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+```
+
+3. Install dependencies:
+```bash
+pip install -r requirements.txt
+```
+
+4. Set up environment variables:
+```bash
+cp .env.example .env
+# Edit .env with your OpenAI API key and other configurations
+```
+
+## Usage
+
+### Using Docker
+
+1. Start the services:
+```bash
+docker-compose up -d
+```
+
+2. Access the API:
+- API documentation: http://localhost:8000/docs
+- API endpoints: http://localhost:8000/api/v1/...
+
+### Local Development
+
+1. Start Redis:
+```bash
+redis-server
+```
+
+2. Run the application:
+```bash
+uvicorn app.main:app --reload
+```
+
+### Example API Usage
+
+```python
+import requests
+
+# Add a new site
+site_data = {
+    "site_name": "Mount Hood Launch",
+    "location": {"lat": 45.3731, "lon": -121.6959},
+    "elevation": 3429,
+    "wind_direction": ["S", "SW"],
+    "difficulty_level": "Advanced",
+    "launch_type": "Ridge",
+    "best_seasons": ["Summer", "Fall"],
+    "content": "Mountain launch site with strong thermal activity...",
+    "tags": ["mountain", "thermal", "advanced"]
+}
+
+response = requests.post(
+    "http://localhost:8000/api/v1/sites/add",
+    json=site_data
+)
+
+# Query sites
+query_data = {
+    "query": "What are good beginner-friendly sites with south wind direction?",
+    "location": {"lat": 45.3731, "lon": -121.6959},
+    "distance_km": 100,
+    "difficulty_level": "Beginner",
+    "wind_direction": "S"
+}
+
+response = requests.post(
+    "http://localhost:8000/api/v1/query",
+    json=query_data
+)
+
+# Find nearby sites
+response = requests.get(
+    "http://localhost:8000/api/v1/sites/nearby",
+    params={
+        "lat": 45.3731,
+        "lon": -121.6959,
+        "radius_km": 50
+    }
+)
+```
+
+## Project Structure
+
+```
+paragliding_rag/
+├── README.md
+├── requirements.txt
+├── .env.example
+├── docker-compose.yml
+├── Dockerfile
+├── scripts/
+│   ├── init_db.py
+│   └── collect_sites.py
+├── app/
+│   ├── main.py
+│   ├── config.py
+│   ├── database/
+│   ├── models/
+│   ├── services/
+│   ├── api/
+│   └── utils/
+└── tests/
+```
+
+## Features
+
+- **Site Information**
+  - Detailed launch site data
+  - Elevation and coordinates
+  - Wind direction requirements
+  - Difficulty levels
+  - Seasonal information
+
+- **Search Capabilities**
+  - Location-based search
+  - Difficulty filtering
+  - Wind condition matching
+  - Natural language queries
+
+- **Safety Features**
+  - Condition-based recommendations
+  - Experience level warnings
+  - Site-specific safety notes
+  - Weather consideration alerts
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## Acknowledgments
+
+- ChromaDB for vector storage
+- OpenAI for natural language processing
+- Paragliding Earth for site data
+- The paragliding community for valuable input
