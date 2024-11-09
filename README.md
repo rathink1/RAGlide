@@ -1,5 +1,7 @@
 # paRAGlide (PaRA-Gl) System
-![paRAGlide Logo](./images/paRAGlide_logo.jpeg)
+<div style="text-align: center;">
+    <img src="./images/paRAGlide_logo.jpeg" alt="paRAGlide Logo" style="height: 300px; width: auto; object-fit: contain;" />
+</div>
 
 A Retrieval-Augmented Generation (RAG) system specifically designed for the paragliding community. This system helps pilots find and query information about launch sites, conditions, and safety information using advanced natural language processing. The integration of community feedback, real-time data sharing, and advanced weather forecasting for improving safety and accessibility in the sport is goal of this project.
 
